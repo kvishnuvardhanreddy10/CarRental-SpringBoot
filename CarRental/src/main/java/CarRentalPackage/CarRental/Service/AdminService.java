@@ -24,9 +24,9 @@ public class AdminService {
 
     public List<AdminDto> displayAll(){
         List<AdminModel> getAllData = adminRepository.findAll();
-        List<AdminDto> transfer= new ArrayList<>();
+        List<AdminDto> transfer = new ArrayList<>();
         for(AdminModel getdata:getAllData){
-            AdminDto adminDto= new AdminDto();
+            AdminDto adminDto = new AdminDto();
             adminDto.setSerialNo(getdata.getSerialNo());
             adminDto.setAdminId(getdata.getAdminId());
             adminDto.setRole(getdata.getRole());
@@ -69,6 +69,10 @@ public class AdminService {
             transfer.add(data);
         }
         return  transfer;
+    }
 
+    public boolean login(AdminDto adminDto){
+        Optional<AdminModel> check = adminRepository.findByAdminIdAndPassword(adminDto.getAdminId(), adminDto.getPassword());
+        return check.isPresent();
     }
 }

@@ -23,13 +23,12 @@ public class AdminController {
 
     @PostMapping("/register")
     public  String  adminRegister(@RequestBody AdminDto adminDto){
-        Optional<AdminModel> find  =adminRepository.findByAdminId(adminDto.getAdminId());
+        Optional<AdminModel> find = adminRepository.findByAdminId(adminDto.getAdminId());
         if(find.isPresent()){
             return "This admin id " +adminDto.getAdminId() + " already exists";
         }else {
             return adminService.adminRegister(adminDto);
         }
-
     }
 
     @GetMapping("/display")
@@ -45,5 +44,15 @@ public class AdminController {
     public  List<AdminDto> displayByAdminId(@PathVariable String adminId){
 
         return  adminService.displayByAdminId(adminId);
+    }
+
+    @PostMapping("/login")
+    public String login(@RequestBody AdminDto adminDto){
+        boolean result = adminService.login(adminDto);
+        if (result){
+            return "login successful";
+        }else{
+            return "login failed";
+        }
     }
 }

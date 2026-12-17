@@ -14,6 +14,12 @@ public class AdminDto {
         this.password = password;
     }
 
+    public AdminDto(String adminId, String role, String password) {
+        this.adminId = adminId;
+        this.role = role;
+        this.password = password;
+    }
+
     public AdminDto() {
     }
 
